@@ -1,4 +1,4 @@
-import threading
+﻿import threading
 import time
 import streamlit as st
 import cv2
@@ -22,169 +22,174 @@ st.set_page_config(
 )
 
 
-# ================= CUSTOM CSS =================
 
 # ================= PROFESSIONAL CUSTOM CSS =================
-
 st.markdown("""
 <style>
+/* FaceGuard AI - Classic Professional Theme */
 
-/* Main Application */
 .stApp {
-    background: linear-gradient(135deg, #080d1a 0%, #101a2d 100%);
-    color: #e5edf8;
+    background: #0b1220;
+    color: #e2e8f0;
 }
 
-/* Main content */
 .block-container {
+    max-width: 1450px;
     padding-top: 2rem;
     padding-bottom: 2rem;
-    max-width: 1450px;
 }
 
-/* Sidebar */
 [data-testid="stSidebar"] {
-    background: #0b1425;
-    border-right: 1px solid #24334b;
+    background: #111827;
+    border-right: 1px solid #263449;
 }
 
 [data-testid="stSidebar"] > div {
     padding-top: 2rem;
 }
 
-/* Sidebar branding */
 .sidebar-brand {
     font-size: 25px;
-    font-weight: 900;
+    font-weight: 800;
     color: #60a5fa;
     letter-spacing: 1px;
 }
 
 .sidebar-tagline {
     color: #94a3b8;
-    font-size: 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
 }
 
-/* Headings */
 h1, h2, h3 {
     color: #f1f5f9 !important;
-    font-weight: 750 !important;
+    font-weight: 700 !important;
 }
 
 .main-title {
-    font-size: 36px;
-    font-weight: 850;
+    font-size: 34px;
+    font-weight: 800;
     color: #f8fafc;
-    letter-spacing: -1px;
+    letter-spacing: -0.8px;
 }
 
 .subtitle {
-    font-size: 15px;
+    font-size: 14px;
     color: #94a3b8;
-    margin-top: 5px;
+    margin-top: 6px;
 }
 
-/* Metric Cards */
 [data-testid="stMetric"] {
-    background: linear-gradient(145deg, #172943, #111d31);
-    border: 1px solid #2a405e;
-    border-radius: 15px;
-    padding: 22px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+    background: #151f30;
+    border: 1px solid #29384d;
+    border-radius: 12px;
+    padding: 20px;
 }
 
 [data-testid="stMetricLabel"] {
-    color: #a7b9d1 !important;
+    color: #a8b6c9 !important;
     font-size: 13px;
 }
 
 [data-testid="stMetricValue"] {
     color: #60a5fa !important;
-    font-size: 30px;
-    font-weight: 800;
+    font-size: 28px;
+    font-weight: 750;
 }
 
-/* Buttons */
+.dashboard-card {
+    background: #151f30;
+    border: 1px solid #29384d;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 145px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+    color: #eaf2ff !important;
+}
+
+.dashboard-card p {
+    font-size: 13px;
+    color: #a8b6c9;
+    line-height: 1.7;
+}
+
+.section-label {
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
 .stButton > button,
 .stDownloadButton > button {
-    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    background: #2563eb;
     color: white;
-    border: none;
-    border-radius: 9px;
-    min-height: 44px;
-    font-weight: 700;
-    transition: 0.2s ease;
+    border: 1px solid #3b82f6;
+    border-radius: 8px;
+    min-height: 42px;
+    font-weight: 600;
 }
 
 .stButton > button:hover,
 .stDownloadButton > button:hover {
-    background: linear-gradient(90deg, #1d4ed8, #2563eb);
-    border: 1px solid #60a5fa;
+    background: #1d4ed8;
     color: white;
+    border-color: #60a5fa;
 }
 
-/* Inputs */
 .stTextInput input,
-.stSelectbox div[data-baseweb="select"],
 .stNumberInput input {
-    background: #142238;
+    background: #151f30;
     color: #f8fafc;
     border-radius: 8px;
 }
 
-/* File uploader */
 [data-testid="stFileUploader"] {
-    background: #132139;
+    background: #151f30;
     border: 1px dashed #3b82f6;
-    border-radius: 12px;
+    border-radius: 10px;
     padding: 12px;
 }
 
-/* Tables */
 [data-testid="stDataFrame"] {
-    border: 1px solid #263b56;
+    border: 1px solid #29384d;
     border-radius: 10px;
-    overflow: hidden;
 }
 
-/* Alerts */
 [data-testid="stAlert"] {
+    border-radius: 9px;
+}
+
+[data-testid="stImage"] img {
     border-radius: 10px;
 }
 
-/* Images */
-[data-testid="stImage"] img {
-    border-radius: 12px;
-}
-
-/* Divider */
-hr {
-    border-color: #26364d !important;
-}
-
-/* Captions */
-.stCaption {
-    color: #94a3b8;
-}
-
-/* Radio navigation */
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
-    color: #dbeafe;
+    color: #dbe4f0;
     font-weight: 550;
 }
 
-/* Footer */
+hr {
+    border-color: #29384d !important;
+}
+
 .footer-text {
     text-align: center;
-    color: #71839d;
+    color: #8493a8;
     font-size: 12px;
     padding: 12px;
 }
 
+
+
 </style>
 """, unsafe_allow_html=True)
-
-
 
 # ================= INITIALIZE ENGINE =================
 
@@ -203,71 +208,62 @@ except Exception as error:
 # ================= CAMERA STREAM CLASS =================
 
 class CameraStream:
+
     def __init__(self, camera_index=0):
-        self.camera_index = camera_index
-        self.cap = None
+
+        self.cap = cv2.VideoCapture(
+            camera_index,
+            cv2.CAP_DSHOW
+        )
+
+        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+
         self.frame = None
         self.lock = threading.Lock()
-        self.running = True
-        self.opened = False
-        self.open_event = threading.Event()
-        self.thread = threading.Thread(
-            target=self.update, daemon=True
-        )
-        self.thread.start()
+        self.running = False
+        self.thread = None
+
+        if self.cap.isOpened():
+            self.running = True
+            self.thread = threading.Thread(
+                target=self.update,
+                daemon=True
+            )
+            self.thread.start()
 
     def update(self):
-        try:
-            # Open DirectShow camera inside its own thread.
-            self.cap = cv2.VideoCapture(
-                self.camera_index, cv2.CAP_DSHOW
-            )
-            self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-            self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-            self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
 
-            self.opened = self.cap.isOpened()
-            self.open_event.set()
+        while self.running:
 
-            if not self.opened:
-                return
+            success, frame = self.cap.read()
 
-            while self.running:
-                success, frame = self.cap.read()
-
-                if success and frame is not None:
-                    with self.lock:
-                        self.frame = frame.copy()
-                else:
-                    time.sleep(0.05)
-
-        except Exception as error:
-            print("Camera thread error:", error)
-
-        finally:
-            self.open_event.set()
-            self.opened = False
-
-            if self.cap is not None and self.cap.isOpened():
-                self.cap.release()
-
-    def isOpened(self):
-        self.open_event.wait(timeout=5)
-        return self.opened
+            if success and frame is not None:
+                with self.lock:
+                    self.frame = frame.copy()
+            else:
+                time.sleep(0.05)
 
     def get_frame(self):
+
         with self.lock:
-            return None if self.frame is None else self.frame.copy()
+            if self.frame is None:
+                return None
+
+            return self.frame.copy()
+
+    def isOpened(self):
+        return self.cap.isOpened()
 
     def stop(self):
+
         self.running = False
 
-        if self.thread.is_alive():
-            self.thread.join(timeout=3)
+        if self.thread is not None:
+            self.thread.join(timeout=2)
 
-
-
-
+        if self.cap.isOpened():
+            self.cap.release()
 
 # ================= LIVE WEBCAM PROCESSOR =================
 
@@ -352,12 +348,13 @@ def recognize_image(image, threshold):
     )
 
 # ================= LIVE WEBCAM FUNCTION =================
-
+@st.fragment(run_every=0.1)
 def render_live_camera():
-    camera = st.session_state.get("live_camera")
 
     if not st.session_state.get("live_camera_active", False):
         return
+
+    camera = st.session_state.get("live_camera")
 
     if camera is None:
         st.warning("Camera is not initialized.")
@@ -370,69 +367,89 @@ def render_live_camera():
         return
 
     faces = engine.detect_faces(frame)
+
     output = engine.annotate_image(frame, faces)
 
     cv2.putText(
-        output, "FACEGUARD AI - LIVE", (15, 30),
-        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2
+        output,
+        f"Faces Detected: {len(faces)}",
+        (20, 40),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        1,
+        (0, 255, 0),
+        2
     )
 
-    output_rgb = cv2.cvtColor(output, cv2.COLOR_BGR2RGB)
-    st.image(output_rgb, channels="RGB", use_container_width=True)
-    st.caption(f"Faces detected: {len(faces)}")
+    output_rgb = cv2.cvtColor(
+        output,
+        cv2.COLOR_BGR2RGB
+    )
 
+    st.image(
+        output_rgb,
+        channels="RGB",
+        use_container_width=True
+    )
 
+    st.caption(f"Live faces detected: {len(faces)}")
 
-
-
-# ================= SIDEBAR NAVIGATION =================
+# ================= SIDEBAR =================
 
 with st.sidebar:
-    st.markdown(
-        '<div class="sidebar-brand">FACEGUARD AI</div>',
-        unsafe_allow_html=True
-    )
-    st.markdown(
-        '<div class="sidebar-tagline">INTELLIGENT FACE RECOGNITION SYSTEM</div>',
-        unsafe_allow_html=True
-    )
+
+    st.markdown("## FACEGUARD AI")
+
+    st.caption("Intelligent Face Analysis Platform")
+
     st.divider()
 
     page = st.radio(
-        "NAVIGATION",
-        [
-            "Dashboard",
-            "Face Detection",
-            "Face Recognition",
-            "Register Person",
-            "Live Webcam",
-            "Video Analysis",
-            "About Project"
-        ],
-        key="main_navigation"
-    )
+    "NAVIGATION",
+    [
+        "Dashboard",
+        "Face Detection",
+        "Face Recognition",
+        "Register Person",
+        "Live Webcam",
+        "Video Analysis",
+        "About Project"
+    ]
+)
 
     st.divider()
-    st.caption("FaceGuard AI | Local Processing")
 
+    st.caption("POWERED BY")
+    st.write("OpenCV â€¢ YuNet â€¢ SFace")
+
+    st.caption("Local Processing | Privacy First")
+
+
+# ================= DASHBOARD =================
 
 if page == "Dashboard":
 
+    people = database.get_people()
+
+    # Dashboard Header
     st.markdown(
-        '<div class="main-title">FaceGuard AI Dashboard</div>',
+        '<div class="main-title">FaceGuard AI</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(
-        '<div class="subtitle">AI-powered facial detection and recognition system</div>',
+        '<div class="subtitle">Intelligent Face Detection & Recognition Platform</div>',
         unsafe_allow_html=True
     )
 
     st.write("")
+    st.markdown(
+        '<div class="section-label">SYSTEM OVERVIEW</div>',
+        unsafe_allow_html=True
+    )
+    st.write("")
 
-    people = database.get_people()
-
-    col1, col2, col3 = st.columns(3)
+    # KPI Cards
+    col1, col2, col3, col4 = st.columns(4)
 
     col1.metric(
         "Registered Identities",
@@ -445,44 +462,129 @@ if page == "Dashboard":
     )
 
     col3.metric(
+        "Core Modules",
+        "05"
+    )
+
+    col4.metric(
         "Engine Status",
         "ONLINE"
     )
 
     st.write("")
+    st.divider()
 
-    st.subheader("System Overview")
+    # AI Technology Section
+    st.markdown("### AI Technology Stack")
+    st.caption("Core computer vision components powering FaceGuard AI.")
 
     left, right = st.columns(2)
 
     with left:
-
-        st.markdown("### Face Detection")
-
-        st.write(
-            "Detect faces in uploaded images using "
-            "the YuNet deep-learning model."
-        )
+        st.markdown("""
+        <div class="dashboard-card">
+            <h3>YuNet Face Detection</h3>
+            <p>
+                Detects and locates human faces in images and video
+                using a pre-trained deep learning model.
+            </p>
+            <p><b>Role:</b> Face Localization</p>
+            <p><b>Framework:</b> OpenCV</p>
+        </div>
+        """, unsafe_allow_html=True)
 
     with right:
+        st.markdown("""
+        <div class="dashboard-card">
+            <h3>SFace Face Recognition</h3>
+            <p>
+                Extracts facial feature embeddings and supports
+                similarity-based comparison with registered faces.
+            </p>
+            <p><b>Role:</b> Feature Extraction</p>
+            <p><b>Framework:</b> OpenCV</p>
+        </div>
+        """, unsafe_allow_html=True)
 
-        st.markdown("### Face Recognition")
+    st.write("")
 
-        st.write(
-            "Compare SFace facial embeddings with "
-            "registered identities using cosine similarity."
-        )
+    # Application Modules
+    st.markdown("### Application Modules")
 
-    st.subheader("Registered Identities")
+    c1, c2, c3 = st.columns(3)
+
+    with c1:
+        st.markdown("""
+        <div class="dashboard-card">
+            <h3>Face Detection</h3>
+            <p>Locate faces in uploaded images.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with c2:
+        st.markdown("""
+        <div class="dashboard-card">
+            <h3>Face Recognition</h3>
+            <p>Compare facial embeddings with registered identities.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with c3:
+        st.markdown("""
+        <div class="dashboard-card">
+            <h3>Person Registration</h3>
+            <p>Enroll consenting participants in the local database.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    c4, c5 = st.columns(2)
+
+    with c4:
+        st.markdown("""
+        <div class="dashboard-card">
+            <h3>Live Webcam</h3>
+            <p>Capture webcam images and detect faces.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    with c5:
+        st.markdown("""
+        <div class="dashboard-card">
+            <h3>Video Analysis</h3>
+            <p>Process uploaded videos for face detection and recognition.</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.divider()
+
+    # Registered Identities
+    st.markdown("### Registered Identities")
 
     if people:
+        st.success(f"{len(people)} identity record(s) available locally.")
 
-        for person in people:
-            st.write(f"• {person}")
+        st.dataframe(
+            [{"Person Name": person} for person in people],
+            use_container_width=True,
+            hide_index=True
+        )
 
     else:
+        st.info("No identities registered yet. Use Register Person to add a consenting participant.")
 
-        st.info("No identities registered yet.")
+    st.write("")
+
+    # Privacy Notice
+    st.markdown("""
+    <div class="dashboard-card">
+        <h3>Privacy & Responsible Use</h3>
+        <p>
+            FaceGuard AI is an educational computer vision project.
+            Facial data should only be registered with explicit consent.
+            Recognition scores indicate similarity, not verified identity.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
 
 # ================= FACE DETECTION =================
@@ -733,32 +835,53 @@ elif page == "Register Person":
 # ================= LIVE WEBCAM PAGE =================
 elif page == "Live Webcam":
 
-    st.title("Webcam Face Detection")
-    st.write("Capture an image using your webcam and detect faces with FaceGuard AI.")
+    st.title("Live Face Detection")
 
-    captured_image = st.camera_input("Open webcam and capture your image")
+    st.write("Real-time face detection using OpenCV.")
 
-    if captured_image is not None:
-        try:
-            image = Image.open(captured_image).convert("RGB")
-            image_rgb = np.array(image)
-            image_bgr = cv2.cvtColor(image_rgb, cv2.COLOR_RGB2BGR)
+    if "live_camera_active" not in st.session_state:
+        st.session_state.live_camera_active = False
 
-            faces = engine.detect_faces(image_bgr)
-            output = engine.annotate_image(image_bgr, faces)
-            output_rgb = cv2.cvtColor(output, cv2.COLOR_BGR2RGB)
+    if "live_camera" not in st.session_state:
+        st.session_state.live_camera = None
 
-            st.image(output_rgb, caption="FaceGuard AI Detection Result",
-                     use_container_width=True)
+    col1, col2 = st.columns(2)
 
-            st.success(f"Detection completed. Faces detected: {len(faces)}")
+    with col1:
 
-        except Exception as error:
-            st.error(f"Face detection failed: {error}")
+        if st.button("START CAMERA", use_container_width=True):
 
+            camera = CameraStream()
+
+            if camera.isOpened():
+
+                st.session_state.live_camera = camera
+                st.session_state.live_camera_active = True
+                st.rerun()
+
+            else:
+
+                camera.stop()
+                st.error("Webcam not found. Check camera connection.")
+
+    with col2:
+
+        if st.button("STOP CAMERA", use_container_width=True):
+
+            camera = st.session_state.live_camera
+
+            if camera is not None:
+                camera.stop()
+
+            st.session_state.live_camera = None
+            st.session_state.live_camera_active = False
+
+            st.rerun()
+
+    if st.session_state.live_camera_active:
+        render_live_camera()
     else:
-        st.info("Allow camera access in your browser, then capture an image.")
-
+        st.info("Click START CAMERA to begin live face detection.")
 # ================= VIDEO ANALYSIS =================
 
 elif page == "Video Analysis":
@@ -1027,6 +1150,7 @@ elif page == "About Project":
     )
 
 
+
 # ================= FOOTER =================
 
 st.divider()
@@ -1035,3 +1159,5 @@ st.caption(
     "FaceGuard AI | Computer Vision Project | "
     "Built with Python, OpenCV and Streamlit"
 )
+
+
