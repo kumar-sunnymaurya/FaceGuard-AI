@@ -1,0 +1,10 @@
+﻿.venv/
+__pycache__/
+*.pyc
+database/
+outputs/
+uploads/
+*.log
+.streamlit/secrets.toml
+app_backup.py
+app_before_*.py
